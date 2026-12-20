@@ -1,0 +1,21 @@
+/*
+Theme Name: Charity Club Child
+Author: Tonatheme
+Version: 1.0.0
+Author URI: http://themeforest.net/user/tonatheme
+Theme URI: http://themeforest.net/user/tonatheme
+Description: This is Charity Raised & Donation WordPress theme
+License: ''
+License URI: ''
+Tags: black, brown, orange, tan, white, yellow, light, one-column, two-columns, right-sidebar, custom-header, custom-menu, editor-style, featured-images, rtl-language-support, sticky-post, translation-ready, microformats
+Text Domain: wp_charityclub
+Template: charityclub
+*/
+
+.campaign-summary-item {
+    display: none!important;
+}
+
+.causes-list-section .column-info {
+    display: none!important;
+}

@@ -1,0 +1,2 @@
+/**handles:tec-user-agent**/
+(()=>{let n=window.navigator.userAgent;Object.entries({android:/android/i,iphone:/iPhone/i,ipad:/iPad/i}).forEach(([o,i])=>{n.match(i)&&document.body.classList.add("tec-is-"+o)})})(),window.tec=window.tec||{},window.tec.common=window.tec.common||{},window.tec.common.userAgent={};
