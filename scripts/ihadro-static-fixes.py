@@ -129,7 +129,9 @@ CSS = (
 
 
 def home_html(up: str) -> str:
-    parts = [CSS]
+    # site-content lets ffc-wrap-policy-pages.mjs find the content region, so the
+    # policy pages are wrapped in IHADRO's own header and footer.
+    parts = [CSS, '<div class="site-content">']
     for img, title, text, vids in SLIDES:
         frames = "".join(
             f'<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{v}" '
@@ -153,6 +155,7 @@ def home_html(up: str) -> str:
         'information, and ways to partner with us.</p><p><a class="theme-btn" href="subscribe/">Subscribe</a> '
         '<a class="theme-btn" href="https://www.facebook.com/IHADRO" rel="noopener">Follow us on Facebook</a></p></div>'
     )
+    parts.append("</div>")
     return "".join(parts)
 
 
