@@ -180,6 +180,8 @@ def fix(path: pathlib.Path) -> bool:
     s = path.read_text(encoding="utf-8", errors="surrogateescape")
     o = s
     s = SCRIPT.sub(keep_script, s)
+    # Events Calendar iCal feed link: a WordPress endpoint, 404 on a static host
+    s = re.sub(r'<link rel="alternate" type="text/calendar"[^>]*>\s*', "", s)
     # Contact Form 7 -> plain contact details
     s = re.sub(r'<div class="wpcf7[^"]*"[^>]*>.*?</form>\s*</div>', CONTACT_BLOCK, s, flags=re.S)
     # Charitable donate button -> how to give
