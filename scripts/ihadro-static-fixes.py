@@ -195,6 +195,14 @@ def fix(path: pathlib.Path) -> bool:
     s = path.read_text(encoding="utf-8", errors="surrogateescape")
     o = s
     s = SCRIPT.sub(keep_script, s)
+    # Accessibility fixes in the theme header and footer (Lighthouse)
+    s = s.replace("<a><span>info@ihadrousa.org</span></a>", f'<a href="mailto:{EMAIL}"><span>{EMAIL}</span></a>')
+    s = s.replace('<button type="button" class="navbar-toggle" data-toggle="collapse"',
+                  '<button type="button" aria-label="Menu" class="navbar-toggle" data-toggle="collapse"')
+    s = re.sub(r'(<img src="[^"]*logo-w-title14\.png") alt=""', r'\1 alt="IHADRO home"', s)
+    s = s.replace(", maximum-scale=1.0, user-scalable=0", "")
+    # Theme placeholder link with no target ("Secret Link") in the footer copyright
+    s = re.sub(r"\s*<a rel=\"nofollow\">Secret Link</a>", "", s)
     # Events Calendar iCal feed link: a WordPress endpoint, 404 on a static host
     s = re.sub(r'<link rel="alternate" type="text/calendar"[^>]*>\s*', "", s)
     # Contact Form 7 -> plain contact details
