@@ -224,6 +224,28 @@ def fix(path: pathlib.Path) -> bool:
     # Empty Donate page: add the giving block once
     if path.relative_to(ROOT).as_posix() == "donate/index.html" and "ffc-give" not in s:
         s = s.replace("<!-- blog post item -->", "<!-- blog post item -->\n" + GIVE_BLOCK, 1)
+    # Head tags the post-deploy smoke check expects (security, sharing, manifest).
+    # The CSP is deliberately loose so no embed or script on the copy breaks.
+    if "ffc-head-meta" not in s and "<head" in s.lower() and "IHADRO" in s:
+        i = s.lower().find("<head")
+        j = s.find(">", i) + 1
+        prefix = "../" * depth
+        tags = (
+            "\n<!-- ffc-head-meta -->"
+            '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src \'none\'">'
+            '<meta name="referrer" content="strict-origin-when-cross-origin">'
+            f'<link rel="manifest" href="{prefix}manifest.webmanifest">'
+        )
+        if 'property="og:title"' not in s:
+            title = re.search(r"<title>([^<]*)</title>", s)
+            t = title.group(1).strip() if title else "IHADRO"
+            tags += (
+                f'<meta property="og:title" content="{t}">'
+                '<meta property="og:type" content="website">'
+                f'<meta property="og:image" content="{prefix}og-card.png">'
+                '<meta name="twitter:card" content="summary_large_image">'
+            )
+        s = s[:j] + tags + s[j:]
     # Pages the live site left without a meta description (Lighthouse SEO)
     if '<meta name="description"' not in s and rel in DESCRIPTIONS:
         s = s.replace("</title>", "</title>\n<meta name=\"description\" content=\"" + DESCRIPTIONS[rel] + "\" />", 1)
