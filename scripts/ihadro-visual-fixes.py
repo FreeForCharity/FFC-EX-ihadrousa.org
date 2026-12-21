@@ -7,8 +7,8 @@
   for several seconds. The loading screen now hides as soon as the page's own
   HTML is ready.
 - Buttons added on the copy (home cards, Donate, Contact, Subscribe) use the
-  live site's orange button style (the campaign "Donate" button: #eb5310,
-  bold 13px uppercase), and their headings use the theme's font.
+  live site's orange button style (the campaign "Donate" button, bold 13px
+  uppercase), one shade darker (#c94410) so white text passes contrast, and their headings use the theme's font.
 - Home: the video sections and cards sit in the same 1170px column as the
   header instead of running edge to edge.
 - Campaign page: the Charitable donate form is shown as it was on the live
@@ -35,10 +35,10 @@ FONT = '"Helvetica Neue",Helvetica,Arial,sans-serif'
 
 GLOBAL_CSS = (
     '<style id="ffc-ihadro-global">'
-    f".ffc-btn{{display:inline-block;background:#eb5310;color:#fff!important;font:700 13px/24px {FONT};"
+    f".ffc-btn{{display:inline-block;background:#c94410;color:#fff!important;font:700 13px/24px {FONT};"
     "padding:8px 25px;border-radius:3px;text-transform:uppercase;margin:8px 10px 0 0;"
     "text-decoration:none!important;border:0}"
-    ".ffc-btn:hover,.ffc-btn:focus{background:#c44410;color:#fff!important}"
+    ".ffc-btn:hover,.ffc-btn:focus{background:#a8380c;color:#fff!important}"
     f".ffc-give,.ffc-card,.ffc-contact{{font-family:{FONT}}}"
     f".ffc-give h3,.ffc-card h3,.ffc-contact h3{{font-family:{FONT};font-weight:700;font-size:22px;"
     "color:#333;margin:0 0 12px;text-transform:none}"
