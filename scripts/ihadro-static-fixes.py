@@ -128,10 +128,25 @@ CSS = (
 )
 
 
+DESCRIPTIONS = {
+    "index.html": "IHADRO, the International Humanitarian Aid &amp; Disaster Relief Organization, brings "
+    "emergency relief, clean water and recovery help to communities hit by disaster.",
+    "contact/index.html": "Contact IHADRO by email at info@ihadrousa.org or by phone at 520-220-0092.",
+    "donate/index.html": "Give to IHADRO to fund disaster relief, clean water and recovery work.",
+    "gallery/index.html": "Photos of IHADRO disaster relief work after Hurricane Harvey, the Baton Rouge "
+    "floods and the East Porterville water crisis.",
+}
+
+
 def home_html(up: str) -> str:
     # site-content lets ffc-wrap-policy-pages.mjs find the content region, so the
     # policy pages are wrapped in IHADRO's own header and footer.
-    parts = [CSS, '<div class="site-content">']
+    parts = [
+        CSS,
+        '<div class="site-content"><h1 class="sr-only" style="position:absolute;width:1px;height:1px;'
+        'overflow:hidden;clip:rect(0,0,0,0)">International Humanitarian Aid &amp; Disaster Relief '
+        "Organization (IHADRO)</h1>",
+    ]
     for img, title, text, vids in SLIDES:
         frames = "".join(
             f'<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{v}" '
@@ -147,7 +162,7 @@ def home_html(up: str) -> str:
         "<p>Your gift allows IHADRO to feed hungry children, bring emergency relief to those "
         "devastated by disaster, and provide medical care and clean water to communities facing "
         "disease and drought.</p>"
-        '<p><a class="theme-btn" href="campaigns/helping-those-in-need/">Read more</a> '
+        '<p><a class="theme-btn" href="campaigns/helping-those-in-need/">Read about Helping Those in Need</a> '
         '<a class="theme-btn" href="donate/">Donate</a></p></div>'
     )
     parts.append(
@@ -201,6 +216,9 @@ def fix(path: pathlib.Path) -> bool:
     # Empty Donate page: add the giving block once
     if path.relative_to(ROOT).as_posix() == "donate/index.html" and "ffc-give" not in s:
         s = s.replace("<!-- blog post item -->", "<!-- blog post item -->\n" + GIVE_BLOCK, 1)
+    # Pages the live site left without a meta description (Lighthouse SEO)
+    if '<meta name="description"' not in s and rel in DESCRIPTIONS:
+        s = s.replace("</title>", "</title>\n<meta name=\"description\" content=\"" + DESCRIPTIONS[rel] + "\" />", 1)
     if s != o:
         path.write_text(s, encoding="utf-8", errors="surrogateescape")
         return True
