@@ -122,7 +122,7 @@ CSS = (
     ".ffc-videos iframe{width:100%;aspect-ratio:16/9;border:0}"
     ".ffc-card{border:1px solid #ddd;padding:20px;border-radius:4px;margin:0 0 30px}"
     ".ffc-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}"
-    ".ffc-gallery figure{margin:0}.ffc-gallery img{width:100%;height:200px;object-fit:cover;display:block}"
+    ".ffc-gallery figure{margin:0}.ffc-gallery img{width:100%!important;height:200px!important;object-fit:cover;display:block}"
     ".ffc-gallery figcaption{font-size:14px;padding:6px 0}"
     "</style>"
 )
