@@ -1,28 +1,31 @@
 import React from 'react'
 import { renderToString } from 'react-dom/server'
-import { GoogleTagManagerNoScript } from '../../src/components/google-tag-manager'
 
-// React suppresses <noscript> children in client-side renders (jsdom).
-// We use server-side renderToString to verify the noscript markup.
+// React suppresses <noscript> children in client-side renders (jsdom), so the
+// markup is checked with a server-side renderToString.
+async function noScriptHtml(gtmId?: string): Promise<string> {
+  jest.resetModules()
+  if (gtmId === undefined) jest.dontMock('../../src/lib/analytics.config')
+  else jest.doMock('../../src/lib/analytics.config', () => ({ GTM_ID: gtmId }))
+  const { GoogleTagManagerNoScript } = await import('../../src/components/google-tag-manager')
+  return renderToString(<GoogleTagManagerNoScript />)
+}
 
 describe('GoogleTagManagerNoScript component', () => {
-  const html = renderToString(<GoogleTagManagerNoScript />)
-
-  it('should render a noscript element', () => {
+  it('renders a hidden, titled iframe for the configured container', async () => {
+    const html = await noScriptHtml('GTM-TEST000')
     expect(html).toContain('<noscript>')
-  })
-
-  it('should contain an iframe pointing to GTM', () => {
-    expect(html).toContain('googletagmanager.com/ns.html')
-    expect(html).toContain('GTM-TQ5H8HPR')
-  })
-
-  it('should have the iframe hidden', () => {
+    expect(html).toContain('googletagmanager.com/ns.html?id=GTM-TEST000')
     expect(html).toContain('height="0"')
     expect(html).toContain('width="0"')
+    expect(html).toContain('title="Google Tag Manager"')
   })
 
-  it('should have an accessible title on the iframe', () => {
-    expect(html).toContain('title="Google Tag Manager"')
+  it('renders nothing while the charity has no container of its own', async () => {
+    expect(await noScriptHtml('')).toBe('')
+  })
+
+  it("never ships Free For Charity's container on this charity's site", async () => {
+    expect(await noScriptHtml()).not.toContain('GTM-TQ5H8HPR')
   })
 })

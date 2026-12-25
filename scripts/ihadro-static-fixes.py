@@ -26,6 +26,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "public")
+SITE = "https://ihadrousa.org/"
 EMAIL = "info@ihadrousa.org"
 PHONE = "520-220-0092"
 
@@ -238,11 +239,14 @@ def fix(path: pathlib.Path) -> bool:
         )
         if 'property="og:title"' not in s:
             title = re.search(r"<title>([^<]*)</title>", s)
+            page = path.relative_to(ROOT).as_posix().removesuffix("index.html")
             t = title.group(1).strip() if title else "IHADRO"
             tags += (
                 f'<meta property="og:title" content="{t}">'
                 '<meta property="og:type" content="website">'
-                f'<meta property="og:image" content="{prefix}og-card.png">'
+                f'<link rel="canonical" href="{SITE}{page}">'
+                f'<meta property="og:url" content="{SITE}{page}">'
+                f'<meta property="og:image" content="{SITE}og-card.png">'
                 '<meta name="twitter:card" content="summary_large_image">'
             )
         s = s[:j] + tags + s[j:]

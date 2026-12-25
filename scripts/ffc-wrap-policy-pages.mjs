@@ -164,6 +164,12 @@ export function liftRelativeUrls(html, depth) {
   if (!up) return html;
   return String(html)
     .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
+    // Divi loads its late stylesheet from inline JS: ["./wp-content/et-cache/..."],
+    // often with escaped slashes. Only that exact quoted "./wp-..." start is lifted.
+    .replace(
+      /(["'])\.(\\?\/)(?=wp-(?:content|includes)\\?\/)/g,
+      (m, q, slash) => `${q}${up.replace(/\//g, () => slash)}`,
+    )
     .replace(
       SRCSET_ATTRS,
       (m, a, q, v) =>
@@ -204,7 +210,10 @@ function titleOf(html) {
  * the original page rather than shipping a broken one.
  */
 export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
-  const shell = String(shellHtml);
+  // Nothing in the menu is the page being read, so no entry stays marked.
+  const shell = String(shellHtml)
+    .replace(/\s(?:current-menu-item|current_page_item|current-menu-parent)\b/g, '')
+    .replace(/\saria-current="page"/g, '');
   const body = policyBody(policyHtml);
   // The whole-body fallback is for a shell with no site navigation (a
   // coming-soon screen); on a real page it would replace the header and menu.
@@ -212,8 +221,12 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     contentRegion(shell) || (/<(?:header|nav)\b/i.test(shell) ? null : bodyRegion(shell));
   const depth = depthOverride ?? (route ? String(route).split('/').filter(Boolean).length : 0);
   if (!body || !region) return null;
+  // A theme's page background photo sits behind the content region, which the
+  // site's own pages cover with white sections. Without one the text is unreadable.
+  const overPhoto = /body\.custom-background\s*\{[^}]*background-image\s*:\s*url/i.test(shell);
   const block =
-    `<div id="${WRAP_MARKER}" style="max-width:860px;margin:40px auto;padding:0 20px;` +
+    `<div id="${WRAP_MARKER}" style="max-width:860px;margin:40px auto;` +
+    `padding:${overPhoto ? '30px 20px;background:#fff' : '0 20px'};` +
     `line-height:1.7">${body}</div>`;
   // Lift only the shell's own URLs; the policy body's links are root-relative.
   let out =

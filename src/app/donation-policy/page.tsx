@@ -54,8 +54,8 @@ export default function DonationPolicy() {
             Donation Processing
           </h2>
           <p>
-            Donations are processed securely through our payment partners. You will receive a
-            receipt for tax purposes via email after your donation is processed.
+            This website does not take donations online. To give, contact us using the details below
+            and we will tell you how. You can ask us for a receipt for tax purposes.
           </p>
 
           <h2 className="font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4">
